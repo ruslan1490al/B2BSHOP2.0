@@ -119,6 +119,7 @@
             <button class="tab-btn" onclick="switchTab(event, 'tab3')">Ziffy</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab4')">Сахарное</button>
             <button class="tab-btn" onclick="switchTab(event, 'tab5')">Чак-Чак</button>
+            <button class="tab-btn" onclick="switchTab(event, 'tab6')">Конфеты АТАГ</button>
         </div>
 
         <!-- Вкладка 1: Мультизлаковые конфеты -->
@@ -438,85 +439,116 @@
             </div>
         </div>
 
-        <div class="total-box">Итого: <span id="totalSum">0</span> ₸</div>
-    </div>
-
-    <div class="form-group" style="margin-top: 15px;">
-        <label>Комментарий к заказу:</label>
-        <textarea id="comment" rows="3" placeholder="Дополнительные пожелания..."></textarea>
-    </div>
-
-    <button class="send-btn" onclick="sendToWhatsApp()">Отправить в WhatsApp</button>
-
-    <script>
-        function switchTab(evt, tabId) {
-            const panes = document.querySelectorAll('.tab-pane');
-            panes.forEach(pane => pane.classList.remove('active'));
-
-            const buttons = document.querySelectorAll('.tab-btn');
-            buttons.forEach(btn => btn.classList.remove('active'));
-
-            document.getElementById(tabId).classList.add('active');
-            evt.currentTarget.classList.add('active');
-        }
-
-        function changeQty(id, delta) {
-            const input = document.getElementById(id);
-            let val = parseInt(input.value) || 0;
-            val = Math.max(0, val + delta);
-            input.value = val;
-            calculateTotal();
-        }
-
-        function calculateTotal() {
-            const items = document.querySelectorAll('.qty-input');
-            let total = 0;
-            items.forEach(item => {
-                const qty = parseInt(item.value) || 0;
-                const price = parseInt(item.getAttribute('data-price')) || 0;
-                total += qty * price;
-            });
-            document.getElementById('totalSum').innerText = total;
-        }
-
-        function sendToWhatsApp() {
-            const ipName = document.getElementById('ipName').value.trim();
-            const address = document.getElementById('address').value.trim();
-            const comment = document.getElementById('comment').value.trim();
-            const items = document.querySelectorAll('.qty-input');
-
-            let orderList = "";
-            let totalSum = 0;
-
-            items.forEach(item => {
-                const qty = parseInt(item.value) || 0;
-                if (qty > 0) {
-                    const name = item.getAttribute('data-name');
-                    const price = parseInt(item.getAttribute('data-price'));
-                    const sum = qty * price;
-                    totalSum += sum;
-                    orderList += `• ${name} — ${qty} шт. x ${price} = ${sum} ₸\n`;
-                }
-            });
-
-            if (!orderList) {
-                alert("Выберите хотя бы один товар!");
-                return;
-            }
-
-            let message = "📦 *Новый заказ — Madlen Fabrica*\n\n";
-            if (ipName) message += `🏢 *ИП:* ${ipName}\n`;
-            if (address) message += `📍 *Адрес:* ${address}\n`;
-            
-            message += `\n🛒 *Выбранные товары:*\n${orderList}`;
-            message += `\n💰 *Итого:* ${totalSum} ₸\n`;
-            
-            if (comment) message += `\n📝 *Комментарий:* ${comment}\n`;
-
-            const waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(message);
-            window.open(waUrl, '_blank');
-        }
-    </script>
-
-</body>
-</html>
+        <!-- Вкладка 6: Конфеты АТАГ -->
+        <div id="tab6" class="tab-pane">
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Атаг" 3кг</div>
+                    <div class="product-price">13 185 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p28', -1)">-</button>
+                    <input type="number" id="p28" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Атаг&quot; 3кг" data-price="13185" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p28', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Арфа" 3 кг</div>
+                    <div class="product-price">14 200 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p29', -1)">-</button>
+                    <input type="number" id="p29" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Арфа&quot; 3 кг" data-price="14200" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p29', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Бемоль" 3кг</div>
+                    <div class="product-price">14 365 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p30', -1)">-</button>
+                    <input type="number" id="p30" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Бемоль&quot; 3кг" data-price="14365" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p30', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Калям-малям" 3кг</div>
+                    <div class="product-price">15 380 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p31', -1)">-</button>
+                    <input type="number" id="p31" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Калям-малям&quot; 3кг" data-price="15380" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p31', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Кочегар Петя" 3кг</div>
+                    <div class="product-price">15 820 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p32', -1)">-</button>
+                    <input type="number" id="p32" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Кочегар Петя&quot; 3кг" data-price="15820" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p32', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Мама Женя" 3кг</div>
+                    <div class="product-price">18 960 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p33', -1)">-</button>
+                    <input type="number" id="p33" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Мама Женя&quot; 3кг" data-price="18960" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p33', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "На дорожку" 3кг</div>
+                    <div class="product-price">15 785 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p34', -1)">-</button>
+                    <input type="number" id="p34" class="qty-input" value="0" min="0" data-name="Конфеты &quot;На дорожку&quot; 3кг" data-price="15785" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p34', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Папа Коля" 3кг</div>
+                    <div class="product-price">18 245 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p35', -1)">-</button>
+                    <input type="number" id="p35" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Папа Коля&quot; 3кг" data-price="18245" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p35', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Плотник Вася" 3кг</div>
+                    <div class="product-price">14 945 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p36', -1)">-</button>
+                    <input type="number" id="p36" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Плотник Вася&quot; 3кг" data-price="14945" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p36', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
+                <div class="product-info">
+                    <div class="product-title">Конфеты "Слеза мужчины" 3кг</div>
+                    <div class="product-price">18 625 ₸</div>
+                </div>
+                <div class="qty-controls">
+                    <button class="qty-btn" onclick="changeQty('p37', -1)">-</button>
+                    <input type="number" id="p37" class="qty-input" value="0" min="0" data-name="Конфеты &quot;Слеза мужчины&quot; 3кг" data-price="18625" onchange="calculateTotal()">
+                    <button class="qty-btn" onclick="changeQty('p37', 1)">+</button>
+                </div>
+            </div>
+            <div class="product-item">
