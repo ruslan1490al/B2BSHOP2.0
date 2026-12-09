@@ -1,74 +1,208 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Заказ товаров — Madlen Fabrica</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 15px; max-width: 600px; margin: 0 auto; background-color: #f4f5f7; color: #222; }
-        
-        /* Фирменный стиль Madlen Fabrica */
-        .brand-header { 
-            background-color: #cc1b23; 
-            color: #ffffff; 
-            text-align: center; 
-            padding: 30px 15px 35px 15px; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 12px rgba(204, 27, 35, 0.25); 
-            position: relative; 
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-        .brand-logo { 
-            font-family: Georgia, serif;
-            font-size: 36px; 
-            font-weight: bold; 
-            letter-spacing: 0.5px;
-            margin: 0; 
-            line-height: 1.1;
-        }
-        .brand-divider {
-            width: 120px;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.6);
-            margin: 8px auto;
-        }
-        .brand-sub { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 15px; 
-            text-transform: uppercase; 
-            letter-spacing: 3px; 
-            margin: 0; 
-            font-weight: 500;
-        }
-        /* Желтая фирменная волна */
-        .brand-wave {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 12px;
-            background: #ffd100;
-            border-top-left-radius: 50% 100%;
-            border-top-right-radius: 50% 100%;
-            transform: scaleX(1.2);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заказ товаров — Madlen Fabrica</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #f4f5f7;
+      color: #222;
+    }
+    .brand-header {
+      background-color: #cc1b23;
+      color: #ffffff;
+      text-align: center;
+      padding: 28px 15px 34px 15px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(204, 27, 35, 0.25);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .brand-logo {
+      font-family: Georgia, serif;
+      font-size: 36px;
+      font-weight: bold;
+      margin: 0;
+      line-height: 1.1;
+    }
+    .brand-divider {
+      width: 120px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.6);
+      margin: 8px auto;
+    }
+    .brand-sub {
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin: 0;
+      font-weight: 500;
+    }
+    .brand-wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      background: #ffd100;
+      border-top-left-radius: 50% 100%;
+      border-top-right-radius: 50% 100%;
+      transform: scaleX(1.2);
+    }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #333; }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .catalog {
+      margin-top: 16px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .catalog h3 {
+      margin: 0 0 14px 0;
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 10px;
+      font-size: 18px;
+      color: #cc1b23;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+    }
+    .tab-btn {
+      padding: 8px 12px;
+      background: #f0f0f0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #555;
+    }
+    .tab-btn.active { background: #cc1b23; color: #fff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .product-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .product-item:last-child { border-bottom: none; }
+    .product-info { flex-grow: 1; padding-right: 10px; }
+    .product-title { font-weight: 600; font-size: 14px; line-height: 1.3; }
+    .product-price { color: #666; font-size: 13px; margin-top: 3px; font-weight: bold; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid #ddd;
+      background: #f8f9fa;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 18px;
+    }
+    .qty-input {
+      width: 46px;
+      text-align: center;
+      padding: 6px 2px;
+      font-size: 16px;
+      font-weight: bold;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+    .total-box {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: right;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 2px solid #f0f0f0;
+      color: #cc1b23;
+    }
+    .send-btn {
+      width: 100%;
+      padding: 15px;
+      background-color: #25D366;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
 
-        .form-group { margin-bottom: 12px; }
-        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; color: #333; }
-        input[type="text"], textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; outline: none; background: #fff; }
-        input[type="text"]:focus, textarea:focus { border-color: #cc1b23; }
+  <div class="brand-header">
+    <h1 class="brand-logo">Madlen</h1>
+    <div class="brand-divider"></div>
+    <p class="brand-sub">Fabrica</p>
+    <div class="brand-wave"></div>
+  </div>
 
-        .catalog { margin-top: 20px; background: #fff; padding: 15px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-        .catalog h3 { margin-top: 0; margin-bottom: 15px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; font-size: 18px; color: #cc1b23; }
+  <div class="form-group">
+    <label>Название ИП (необязательно):</label>
+    <input type="text" id="ipName" placeholder="Введите название ИП">
+  </div>
 
-        /* Вкладки */
-        .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 15px; padding-bottom: 5px; scrollbar-width: thin; }
-        .tabs::-webkit-scrollbar { height: 4px; }
-        .tabs::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
-        .tab-btn { padding: 8px 12px; background: #f0f0f0; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; color: #555; transition: all 0.2s; }
-        .tab-btn.active { background: #cc1b23; color: #fff; }
+  <div class="form-group">
+    <label>Адрес (необязательно):</label>
+    <input type="text" id="address" placeholder="Введите адрес">
+  </div>
 
-        .tab-pane { display: none; }
-        .tab
+  <div class="catalog">
+    <h3>Каталог товаров</h3>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" onclick="openTab('tab1', this)">Мультизлаковые</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab2', this)">Сэндвич</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab3', this)">Ziffy</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab4', this)">Сахарное</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab5', this)">Чак-Чак</button>
+      <button type="button" class="tab-btn" onclick="openTab('tab6', this)">Конфеты АТАГ</button>
+    </div>
+
+    <div id="tab1" class="tab-pane active">
+      <div class="product-item">
+        <div class="product-info">
+          <div class="product-title">Конфеты мультизлаковые АССОРТИ Упаковка 0,4 кг.</div>
+          <div class="product-price">1 370 ₸</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="stepQty('p1', -1)">-</button>
+          <input type="number" id="p1" class="qty-input" value="0" min="0" data-name="Конфеты мультизлаковые АССОРТИ Упаковка 0,4 кг." data-price="1370" onchange="calcSum()">
+          <button type="button" class="qty-btn" onclick="stepQty('p1', 1)">+</button>
+        </div>
+      </div>
+      <div class="product-item">
+        <div class="product-info">
+          <div class="product-title">Конфеты мультизлаковые с белой глазурью (фасовка 0,4кг) (Ж)</div>
+          <div class="product-price">1 370 ₸</div>
+        </div>
+        <div class="qty-controls">
+          <button type="button" class="qty-btn" onclick="stepQty('p2', -1)">-</button>
+          <input type="number" id="p2" class="qty-input" value="0" min="0" data-name="Конфеты мультизлаковые с белой глазурью (фасов
